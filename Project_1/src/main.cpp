@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 
 int main(){
 	// instruction count (millions)
@@ -14,23 +15,30 @@ int main(){
 	// clock rate (GHz)
 	double clk_rate = 2;
 
-	// TODO:
-	// Instruction count
+	// Total instruction count
+	double inst_cnt = arithmetic_cnt + ld_store_cnt + branch_cnt;
 
-	// TODO:
 	// Average CPI
+	// Calculate CPI for each instruction type
+	double CPI_arith = arithmetic_cnt * arithmetic_CPI;
+	double CPI_load = ld_store_cnt * ld_store_CPI;
+	double CPI_branch = branch_cnt * branch_CPI;
 
-	// TODO:
+	// Add CPIs together, divide by total number of instructions
+	double avg_CPI = (CPI_arith + CPI_load + CPI_branch) / inst_cnt;
+
 	// Total CPU exec time (milliseconds)
-
-	// TODO:
+	double exec_time = (inst_cnt * avg_CPI) / clk_rate;
+	
 	// MIPS rating
+	double clk_rate_MHz = clk_rate * pow(10.0, 3.0);	// convert clock rate from GHz to MHz
+	double MIPS = clk_rate_MHz / avg_CPI;
 
 	// Print values
-	printf("Total number of instructions:	%d\n", inst_cnt);
-	printf("Average CPI:			%f\n", avg_CPI);
-	printf("Total execution time:		%d ms\n", exec_time);
-	printf("MIPS Rating:			%f MIPS\n", MIPS);
+	printf("Total number of instructions:	%.2f million\n", inst_cnt);
+	printf("Average CPI:			%.2f\n", avg_CPI);
+	printf("Total execution time:		%.2f ms\n", exec_time);
+	printf("MIPS Rating:			%.2f MIPS\n", MIPS);
 
 	return 0;
 }
