@@ -16,13 +16,17 @@ int main(){
         }
 
         if(ANSWER == 1){
-            // show no stalls
+            // pipeline w/o hazards
+            clrscr();
+            noHazard();
         }else if(ANSWER == 2){
-            // show 2 stalls
+            // pipeline w/ data hazards
+            clrscr();
+            twoHazards();
+        }else{
+            clrscr();
         }
-
     }
-
 
     return 0;
 }
